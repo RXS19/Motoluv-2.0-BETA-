@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Bike, Store, Menu, X, LayoutDashboard, Tag, LogOut, Repeat, ShoppingCart, User, ChevronRight } from 'lucide-react';
+import { Bike, Store, Menu, X, LayoutDashboard, Tag, LogOut, Repeat, ShoppingCart, User, ChevronRight, HelpCircle } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -32,7 +32,8 @@ const Header = () => {
   ];
 
   const mobileNavItems = [
-    { to: '/motos', label: 'Motocicletas' },
+    { to: '/como-funciona', label: 'Cómo Funciona', icon: HelpCircle },
+    { to: '/motos', label: 'Motocicletas', icon: Bike },
     { to: '/tienda', label: 'Tienda', icon: Store },
   ];
 
@@ -68,27 +69,27 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-[#0a0a0a]/85 backdrop-blur border-b border-black">
-      <div className="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative">
         <Link
           to="/"
           onClick={handleLogoClick}
-          className="flex items-center group cursor-pointer"
+          className="flex items-center group cursor-pointer shrink-0 z-10"
           title="Motoluv"
         >
           <img
             src="/motoluv-logo.jpg"
             alt="Motoluv"
-            className="h-[42px] sm:h-[44px] md:h-[48px] w-auto max-h-[50px] object-contain transition-transform duration-200 group-hover:scale-105"
+            className="h-[40px] sm:h-[44px] md:h-[46px] lg:h-[48px] w-auto max-h-[50px] object-contain transition-transform duration-200 group-hover:scale-105"
           />
         </Link>
 
-        {/* Center Nav */}
-        <nav className="hidden md:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
+        {/* Center Nav - Desktop Only (Hidden on Tablet / Mobile to prevent overlapping) */}
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 absolute left-1/2 -translate-x-1/2 z-10">
           {navItems.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}
               to={to}
-              className={`flex items-center gap-2 text-sm transition-colors ${
+              className={`flex items-center gap-2 text-sm font-medium transition-colors whitespace-nowrap ${
                 isActive(to) ? 'text-red-brand' : 'text-zinc-300 hover:text-red-brand'
               }`}
             >
@@ -98,8 +99,8 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Right Actions - Desktop Only */}
+        <div className="hidden lg:flex items-center gap-3 z-10 shrink-0">
           <button
             onClick={() => setIsCartOpen(true)}
             className="relative p-2 rounded-full border border-white/10 hover:border-red-brand/50 text-zinc-300 hover:text-white transition-colors cursor-pointer"
@@ -121,12 +122,12 @@ const Header = () => {
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex items-center gap-2.5 pr-2 pl-1 py-1 rounded-full border border-white/10 hover:border-red-brand/50 transition-colors"
+                className="flex items-center gap-2.5 pr-3 pl-1 py-1 rounded-full border border-white/10 hover:border-red-brand/50 transition-colors max-w-[190px]"
               >
-                <div className="w-8 h-8 rounded-full bg-red-brand/20 border border-red-brand/40 flex items-center justify-center text-red-brand text-xs font-bold">
+                <div className="w-8 h-8 rounded-full bg-red-brand/20 border border-red-brand/40 flex items-center justify-center text-red-brand text-xs font-bold shrink-0">
                   {initials}
                 </div>
-                <span className="text-sm text-white pr-2">{firstName}</span>
+                <span className="text-sm text-white pr-1 truncate">{firstName}</span>
               </button>
 
               {dropdownOpen && (
@@ -157,12 +158,12 @@ const Header = () => {
             </div>
           ) : (
             <>
-              <Link to="/iniciar-sesion" className="text-sm text-zinc-300 hover:text-red-brand transition-colors">
+              <Link to="/iniciar-sesion" className="text-sm text-zinc-300 hover:text-red-brand transition-colors whitespace-nowrap">
                 Iniciar Sesión
               </Link>
               <button
                 onClick={() => navigate('/registro')}
-                className="btn-red px-5 py-2.5 text-xs font-bold tracking-widest uppercase rounded-sm"
+                className="btn-red px-4 xl:px-5 py-2.5 text-xs font-bold tracking-wider xl:tracking-widest uppercase rounded-sm whitespace-nowrap"
               >
                 Registrarse
               </button>
@@ -170,11 +171,11 @@ const Header = () => {
           )}
         </div>
 
-        {/* Mobile Right Controls: Cart, Notifications Bell, Hamburger Menu */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile & Tablet Right Controls: Cart, Notifications Bell, Hamburger Menu */}
+        <div className="flex lg:hidden items-center gap-2 sm:gap-3 z-10">
           <button
             onClick={() => setIsCartOpen(true)}
-            className="relative p-2 rounded-full border border-white/10 hover:border-red-brand/50 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+            className="relative p-2 sm:p-2.5 rounded-full border border-white/10 hover:border-red-brand/50 text-zinc-300 hover:text-white transition-colors cursor-pointer"
             title="Ver carrito de compra"
             aria-label="Ver carrito"
           >
@@ -188,17 +189,17 @@ const Header = () => {
 
           {user && (
             <NotificationBell
-              buttonClassName="relative p-2 rounded-full border border-white/10 hover:border-red-brand/50 text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              buttonClassName="relative p-2 sm:p-2.5 rounded-full border border-white/10 hover:border-red-brand/50 text-zinc-300 hover:text-white transition-colors cursor-pointer"
               iconSize={18}
             />
           )}
 
           <button
-            className="p-2 text-white hover:text-red-brand transition-colors cursor-pointer flex items-center justify-center rounded-lg hover:bg-white/5"
+            className="p-2 sm:p-2.5 text-white hover:text-red-brand transition-colors cursor-pointer flex items-center justify-center rounded-lg hover:bg-white/5 border border-white/10"
             onClick={() => setOpen(!open)}
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
@@ -228,7 +229,7 @@ const Header = () => {
               transition: { duration: 0.18, ease: 'easeInOut' },
             }}
             style={{ transformOrigin: 'top right' }}
-            className="md:hidden px-3 pt-2 pb-4"
+            className="lg:hidden px-3 sm:px-6 pt-2 pb-4 w-full sm:max-w-md sm:ml-auto"
           >
             {/* Suspended Tag Container */}
             <div className="relative bg-[#0d0d12]/95 backdrop-blur-2xl border border-white/15 rounded-2xl shadow-2xl overflow-hidden">
