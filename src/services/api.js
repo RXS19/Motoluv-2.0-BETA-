@@ -73,6 +73,7 @@ const formatMotoRecord = (m) => {
     status: m.status || 'PUBLICADA',
     apartado_status: m.apartado_status || (isApartada ? 'APARTADA' : 'DISPONIBLE'),
     is_apartada: isApartada,
+    certification_status: m.certification_status || null,
     owner_id: m.owner_id || null,
     owner_name: m.owner_name || null,
     owner_rating: m.owner_rating !== undefined && m.owner_rating !== null ? Number(m.owner_rating) : null,
@@ -98,7 +99,7 @@ export const motoApi = {
     // 1. Prioridad: Consultar directamente en Supabase
     if (isSupabaseConfigured && supabase) {
       try {
-        let query = supabase.from('motos').select('id, brand, model, year, price, km, category, city, location, image, images, score, views, featured, status, apartado_status, is_apartada, owner_id');
+        let query = supabase.from('motos').select('id, brand, model, year, price, km, category, city, location, image, images, score, views, featured, status, apartado_status, is_apartada, owner_id, certification_status');
 
         if (params.status) {
           query = query.eq('status', params.status);
