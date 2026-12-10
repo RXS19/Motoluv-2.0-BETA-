@@ -726,7 +726,7 @@ const MotoDetailPage = () => {
             </div>
             {scoreValue !== null && (
               <div className="absolute bottom-4 left-4 bg-black/70 backdrop-blur text-white text-sm font-medium px-3 py-1.5 rounded-sm flex items-center gap-1.5">
-                <Wrench size={13} className="text-red-brand" /> Score {scoreValue.toFixed(1)}/5
+                <Wrench size={13} className="text-red-brand" /> Score {scoreValue.toFixed(1)}
               </div>
             )}
             <div className="absolute bottom-4 right-4 bg-black/70 backdrop-blur text-white text-xs px-3 py-1.5 rounded-sm flex items-center gap-1.5">
@@ -805,7 +805,7 @@ const MotoDetailPage = () => {
                       {scoreValue !== null ? scoreValue.toFixed(1) : '--'}
                     </span>
                     <span className="text-[9px] uppercase font-bold tracking-widest text-red-100 mt-0.5">
-                      {scoreValue !== null ? 'de 5.0' : (certStatus === 'PROCESANDO' ? 'EN CURSO' : 'SCORE')}
+                      {scoreValue !== null ? 'SCORE' : (certStatus === 'PROCESANDO' ? 'EN CURSO' : 'SCORE')}
                     </span>
                   </div>
                   <div>
@@ -829,7 +829,7 @@ const MotoDetailPage = () => {
                         />
                       ))}
                       {scoreValue !== null && (
-                        <span className="text-[10px] text-zinc-400 ml-1 font-semibold">{scoreValue.toFixed(1)}/5</span>
+                        <span className="text-[10px] text-zinc-400 ml-1 font-semibold">{scoreValue.toFixed(1)}</span>
                       )}
                     </div>
                   </div>
@@ -1011,7 +1011,7 @@ const MotoDetailPage = () => {
                 <Star key={i} size={14} className={i < starCount ? 'fill-yellow-400 text-yellow-400' : 'text-zinc-700'} />
               ))}
               {scoreValue !== null && (
-                <span className="text-xs text-zinc-300 font-semibold ml-1">{scoreValue.toFixed(1)}/5</span>
+                <span className="text-xs text-zinc-300 font-semibold ml-1">{scoreValue.toFixed(1)}</span>
               )}
               <span className="text-xs text-zinc-500 ml-1">({moto.views ?? 0} vistas)</span>
             </div>
